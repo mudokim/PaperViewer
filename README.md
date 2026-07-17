@@ -4,6 +4,12 @@
 
 모든 AI가 내 컴퓨터(Ollama)에서 돌아갑니다. **API 키 없음 · 인터넷 없음 · 무료.**
 
+> **OS별 브랜치로 받으면 필요한 파일만 받을 수 있습니다:**
+> - 🪟 Windows → [`windows` 브랜치](../../tree/windows) · `git clone -b windows https://github.com/mudokim/PaperViewer.git`
+> - 🐧 Ubuntu/macOS → [`ubuntu` 브랜치](../../tree/ubuntu) · `git clone -b ubuntu https://github.com/mudokim/PaperViewer.git`
+>
+> 이 `main` 브랜치는 두 OS 파일을 모두 포함하는 공용(개발) 브랜치입니다.
+
 ## 기능
 
 | 기능 | 사용법 |
