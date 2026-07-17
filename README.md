@@ -92,6 +92,10 @@ PaperReader/
 | 그림 버튼이 안 눌림 | 비전 모델 미설치 — `ollama pull qwen2.5vl:7b` |
 | 포트 충돌 | 이미 실행 중인 PaperReader가 있는지 확인 (중복 실행 시 새 서버는 조용히 종료되고 기존 서버를 사용) |
 
+## 라이선스
+
+MIT — 자유롭게 사용·수정·배포할 수 있습니다. 동봉된 PDF.js는 Apache-2.0(원 라이선스 파일 포함).
+
 ## 동작 원리 (요약)
 
 - PDF 렌더링·텍스트 추출은 [PDF.js](https://github.com/mozilla/pdf.js), AI는 [Ollama](https://ollama.com) REST API를 로컬 프록시로 호출합니다.
