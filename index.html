@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PaperReader — 논문 읽기 도우미</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="bar-left">
+    <span class="logo">📄 PaperReader</span>
+    <button id="btn-open" class="btn primary">PDF 열기</button>
+    <input type="file" id="file-input" accept="application/pdf" hidden>
+  </div>
+  <div class="bar-center" id="page-controls" hidden>
+    <button id="btn-prev" class="btn icon" title="이전 페이지">‹</button>
+    <span id="page-indicator">- / -</span>
+    <button id="btn-next" class="btn icon" title="다음 페이지">›</button>
+    <span class="sep"></span>
+    <button id="btn-zoom-out" class="btn icon" title="축소">−</button>
+    <span id="zoom-indicator">100%</span>
+    <button id="btn-zoom-in" class="btn icon" title="확대">＋</button>
+    <span class="sep"></span>
+    <button id="btn-figure" class="btn" title="그림 설명 (G): 누른 뒤 그림 위에 박스를 드래그">🖼 그림</button>
+  </div>
+  <div class="bar-right">
+    <span id="ollama-status" class="status-chip" title="Ollama 연결 상태">
+      <span class="dot"></span><span id="status-text">연결 확인 중…</span>
+    </span>
+    <select id="model-select" title="사용할 AI 모델"></select>
+    <button id="btn-panel" class="btn" title="AI 패널 켜기/끄기">🤖 패널</button>
+  </div>
+</header>
+
+<main id="workspace">
+  <section id="viewer-wrap">
+    <div id="drop-hint">
+      <div class="hint-box">
+        <div class="hint-icon">📄</div>
+        <p><b>PDF를 여기로 드래그</b>하거나 위의 “PDF 열기” 버튼을 누르세요</p>
+        <p class="hint-sub"><b>1번 클릭</b> → 단어 뜻 · <b>2번 클릭</b> → 문장 해석 · <b>3번 클릭</b> → 문단 해석<br>단축키: 마우스를 올려두고 <b>S</b> = 문장 · <b>F</b> = 문단 · <b>G</b> = 그림 설명(박스 드래그)<br>궁금한 건 "💬 질문" 탭에서 — 논문 내용만 근거로 답합니다</p>
+      </div>
+    </div>
+    <div id="viewer"></div>
+  </section>
+
+  <aside id="side-panel">
+    <nav id="panel-tabs">
+      <button data-tab="page" class="tab active">📑 정리</button>
+      <button data-tab="lookup" class="tab">🔍 조회</button>
+      <button data-tab="chat" class="tab">💬 질문</button>
+      <button data-tab="overview" class="tab">🗺️ 흐름</button>
+    </nav>
+
+    <div id="tab-page" class="tab-body active">
+      <div class="tab-toolbar">
+        <label class="chk"><input type="checkbox" id="auto-summary" checked> 페이지 넘기면 자동 정리</label>
+        <button id="btn-refresh-page" class="btn small">이 페이지 정리</button>
+      </div>
+      <div id="page-summary" class="content-area">
+        <p class="placeholder">PDF를 열면 현재 보고 있는 페이지의 한국어 정리가 여기에 표시됩니다.</p>
+      </div>
+    </div>
+
+    <div id="tab-lookup" class="tab-body">
+      <div class="tab-toolbar">
+        <span class="toolbar-note">1클릭 단어 · 2클릭 문장 · 3클릭 문단</span>
+        <button id="btn-clear-lookup" class="btn small">비우기</button>
+      </div>
+      <div id="lookup-list" class="content-area">
+        <p class="placeholder">아직 조회한 단어가 없습니다.<br>본문에서 모르는 단어를 클릭해 보세요.</p>
+      </div>
+    </div>
+
+    <div id="tab-chat" class="tab-body">
+      <div id="chat-messages" class="content-area">
+        <p class="placeholder">논문에 대해 질문해 보세요.<br>논문에 있는 내용만 근거로, 근거 페이지와 함께 답합니다.<br>논문에 없는 내용은 "없다"고 답합니다.</p>
+      </div>
+      <div id="chat-input-row">
+        <textarea id="chat-input" rows="2" placeholder="예: 이 논문 방법의 한계는? (Enter 전송)"></textarea>
+        <button id="chat-send" class="btn primary">전송</button>
+      </div>
+    </div>
+
+    <div id="tab-overview" class="tab-body">
+      <div class="tab-toolbar">
+        <span id="overview-status" class="toolbar-note"></span>
+        <button id="btn-gen-overview" class="btn small">전체 흐름 생성</button>
+      </div>
+      <div id="overview-content" class="content-area">
+        <p class="placeholder">PDF를 열면 논문 전체를 훑어 “전체 흐름 지도”를 만듭니다.<br>문단 분석의 기준이 됩니다.</p>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<div id="sel-toolbar" hidden>
+  <button id="sel-translate">💬 해석</button>
+  <button id="sel-role">🗺️ 흐름에서 역할</button>
+</div>
+
+<div id="toast" hidden></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

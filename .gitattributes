@@ -1,0 +1,8 @@
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.bat text eol=crlf
+*.vbs text eol=crlf
+*.bcmap binary
+*.pfb binary
+*.pdf binary
