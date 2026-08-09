@@ -38,10 +38,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         super().do_GET()
 
     def do_POST(self):
-        if self.path == "/ollama/chat":
+        if self.path in ("/ollama/chat", "/ollama/show"):
             length = int(self.headers.get("Content-Length", 0))
             body = self.rfile.read(length)
-            self.proxy("POST", "/api/chat", body)
+            target = "/api/chat" if self.path == "/ollama/chat" else "/api/show"
+            self.proxy("POST", target, body)
             return
         self.send_error(404)
 

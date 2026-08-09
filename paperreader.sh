@@ -15,7 +15,7 @@ if ! curl -s --max-time 2 http://127.0.0.1:11434/api/tags >/dev/null 2>&1; then
   else
     echo "[안내] Ollama가 설치되어 있지 않습니다. 다음으로 설치하세요:"
     echo "  curl -fsSL https://ollama.com/install.sh | sh"
-    echo "  ollama pull exaone3.5:7.8b"
+    echo "  ollama pull qwen3.5:4b"
     echo "설치 없이도 뷰어는 열리지만 AI 기능은 꺼진 상태로 동작합니다."
   fi
 fi
